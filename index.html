@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>手势识别（手机浏览器）</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title">手势识别</div>
+      <div class="subtitle">纯前端本地推理（MediaPipe）</div>
+    </header>
+
+    <main class="main">
+      <section class="stage" aria-label="camera stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="badge">
+          <div class="badge__label">当前手势</div>
+          <div id="gesture" class="badge__value">—</div>
+          <div id="gestureDetail" class="badge__detail"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          <button id="btnStart" class="btn primary">开始</button>
+          <button id="btnStop" class="btn">停止</button>
+          <button id="btnFlip" class="btn">切换前/后摄</button>
+        </div>
+
+        <details class="help">
+          <summary>支持的手势 / 使用说明</summary>
+          <ul>
+            <li><b>张开手掌</b>：五指伸直并张开</li>
+            <li><b>握拳</b>：五指收拢</li>
+            <li><b>点赞</b>：竖起大拇指，其它手指收拢</li>
+            <li><b>V 手势</b>：食指和中指伸直，其它手指收拢</li>
+          </ul>
+          <p class="note">
+            提示：手机浏览器调用摄像头通常需要 <b>HTTPS</b> 环境（本地 localhost 例外）。部署到 Vercel/Netlify/GitHub Pages 默认是 HTTPS。
+          </p>
+        </details>
+
+        <div id="status" class="status">未启动</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="./README.md" target="_blank" rel="noreferrer">部署说明</a>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
